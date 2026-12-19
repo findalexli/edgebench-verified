@@ -15,6 +15,10 @@ EVIDENCE = {'juliet_vulnerability_analyzer': ['pr-evidence/juliet-issue-39.md'],
             'graph_node_classification': ['pr-evidence/graph-pr-37.md'],
             'dcss_dungeon_ai': ['container/dcss_upstream_notes.json'],
             'pfr_formalization': ['human/pfr_formalization.md'],
+            'lean_analysis_proofs': ['human/lean_analysis_proofs.md'],
+            'schemathesis_datagen_pipeline': ['human/schemathesis_datagen_pipeline.md'],
+            'nethack_dungeon_agent': ['human/nethack_dungeon_agent.md'],
+            'wesnoth_tactical_ai': ['human/wesnoth_tactical_ai.md'],
             'order_addition_permutation_optimization': ['../../../data/headline.json']}
 UPSTREAM_ZH = {
     'Not yet reported.': '尚未向上游报告。',
@@ -29,6 +33,13 @@ UPSTREAM_ZH = {
     'Draft PR #37 and issue #46, closed: no real submission found that uses integer keys.': '草稿 PR #37 和 issue #46 已关闭：没有找到使用整数键的真实提交。',
     'Draft PR #41 and issue #44, closed: no solver shown scored wrongly at the official 4 CPUs.': '草稿 PR #41 和 issue #44 已关闭：没有证明有解法在官方的 4 个 CPU 上被评错。',
     'Reported by someone else: issue #31.': '已由他人报告：issue #31。',
+    'Reported: issue #68 and PR #69.': '已报告：issue #68 和 PR #69。',
+    "Fixed upstream: issue #48 and PR #53, merged 16 Dec 2026.": "上游已修复：issue #48 和 PR #53，2026 年 12 月 16 日合并。",
+    "Fixed upstream: issue #42 and PR #43, merged 16 Dec 2026. Reporting the crash as invalid is draft PR #45.": "上游已修复：issue #42 和 PR #43，2026 年 12 月 16 日合并。把崩溃报告为无效结果的是草稿 PR #45。",
+    "Fixed upstream: issue #49 and PR #54, merged 16 Dec 2026.": "上游已修复：issue #49 和 PR #54，2026 年 12 月 16 日合并。",
+    "The `infer` part is fixed upstream: issue #39 and PR #35. CWE-416: issue #50 and draft PR #55.": "`infer` 部分上游已修复：issue #39 和 PR #35。CWE-416：issue #50 和草稿 PR #55。",
+    "Fixed upstream: issue #40 and PR #36.": "上游已修复：issue #40 和 PR #36。",
+    "Reported: issue #52. Choosing a fix means choosing a new scale, which is the maintainers' call.": "已报告：issue #52。选择修复方案就是选择新的刻度，这要由维护者决定。",
 }
 
 

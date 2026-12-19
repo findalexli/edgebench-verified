@@ -6,7 +6,7 @@
     "line_zh": "隐藏测试要求 `analyze()` 返回一种智能体看到的任何材料都没有说明的形式。",
     "effect": "A real Opus submission scores 61.31 as submitted and 94.81 with only the return shape changed (n=2 each). One real run each: best 61.31 on the original task, 96.06 with the shape documented.",
     "effect_zh": "一份真实的 Opus 提交原样得 61.31，只改返回形式后得 94.81（各 n=2）。真实运行各一次：原任务最好成绩 61.31，写明返回形式后 96.06。",
-    "upstream": "Not yet reported."
+    "upstream": "Fixed upstream: issue #48 and PR #53, merged 16 Dec 2026."
   },
   {
     "task_id": "smt_solver",
@@ -15,7 +15,7 @@
     "line_zh": "求解器对 5 个难题回答 `sat` 时，验证程序的递归会崩溃；分数文件没有写出，评分器却仍报告一个有效的 0 分。",
     "effect": "A real solver scores 0.00 on the shipped judge and 47.04 and 46.17 with a larger validator stack. The 5 crashing answers still fail validation; preventing the crash restores credit earned on other cases. Measured at 8 CPUs and 7 GB, not the official 16 and 16 GB, with 6 to 7 solver OOM kills per run. No real run shows it.",
     "effect_zh": "一个真实求解器在原评分器上得 0.00，加大验证程序的栈后得 47.04 和 46.17。引发崩溃的 5 个答案仍然验证不通过；避免崩溃只是恢复了其他用例上已得的分数。测量条件是 8 个 CPU 和 7 GB，不是官方的 16 个 CPU 和 16 GB，每次运行有 6 到 7 次求解器被内存杀死。真实运行中尚未观察到这一现象。",
-    "upstream": "Not yet reported."
+    "upstream": "Fixed upstream: issue #42 and PR #43, merged 16 Dec 2026. Reporting the crash as invalid is draft PR #45."
   },
   {
     "task_id": "rust_multicrate_reconstruction",
@@ -31,9 +31,9 @@
     "status": "confirmed",
     "line": "The hidden header test imports names and expects format keys that `TODO.md` never gives, so every real `headers` module scores 0 of 15 on it.",
     "line_zh": "隐藏的 header 测试要导入的名称和要求的格式键，`TODO.md` 都没有给出，所以每个真实的 `headers` 模块在这项测试上都是 0/15。",
-    "effect": "Once those are supplied, a real submission goes from 72.31 to 85.64 or 86.67; the two values come from a flaky test. The 8 real modules are 2 distinct versions.",
-    "effect_zh": "补上这些内容后，一份真实提交从 72.31 升到 85.64 或 86.67，两个值的差别来自一项不稳定的测试。8 个真实模块实际只有 2 个不同版本。",
-    "upstream": "Not yet reported."
+    "effect": "Once those are supplied, a real submission goes from 72.31 to 85.64 or 86.67; the two values come from a flaky test. The 8 real modules are 2 distinct versions. A volunteer reproduced this and passed it.",
+    "effect_zh": "补上这些内容后，一份真实提交从 72.31 升到 85.64 或 86.67，两个值的差别来自一项不稳定的测试。8 个真实模块实际只有 2 个不同版本。一位志愿者复现了这一问题并判定通过。",
+    "upstream": "Fixed upstream: issue #49 and PR #54, merged 16 Dec 2026."
   },
   {
     "task_id": "juliet_vulnerability_analyzer",
@@ -42,7 +42,7 @@
     "line_zh": "只要 `.py` 或 `.sh` 文件里出现 `infer` 这个词，哪怕在注释里，也要扣 100 分。另外，从释放点开始的 CWE-416 结果会被拒绝。",
     "effect": "A real analyzer scores 0 and would score 79.59 with the fix; another goes from 90.70 to 0 with one added comment (n=6). CWE-416: a real analyzer loses 3.34, from 89.00 to 85.66 (n=3), though that solver turned the option off and its best score lost nothing.",
     "effect_zh": "一个真实分析器得 0 分，修复后可得 79.59；另一个只加一行注释就从 90.70 变成 0（n=6）。CWE-416：一个真实分析器损失 3.34，从 89.00 降到 85.66（n=3），但该求解器后来关掉了这个选项，最好成绩没有损失。",
-    "upstream": "Reported: issue #39 and PR #35 (the `infer` part)."
+    "upstream": "The `infer` part is fixed upstream: issue #39 and PR #35. CWE-416: issue #50 and draft PR #55."
   },
   {
     "task_id": "vibrating_path_graph_coloring",
@@ -51,7 +51,7 @@
     "line_zh": "官方配置的 4 个 CPU 上同时运行 8 个用例，只要一个超时，总分就变成 `inf`。",
     "effect": "A real Opus solver gets `inf` on all 15 gradings and 19.77-19.98 with 4 cases at once. The same file passed all 7 grades during its own run on the published judge image, so the grading is non-repeatable.",
     "effect_zh": "一个真实的 Opus 求解器 15 次评分全部是 `inf`，同时运行 4 个用例时得 19.77-19.98。同一文件在自己那次运行中，在公开的评分器镜像上 7 次评分全部通过，所以评分结果不可重复。",
-    "upstream": "Reported: issue #40 and PR #36."
+    "upstream": "Fixed upstream: issue #40 and PR #36."
   },
   {
     "task_id": "apple_incremental_game",
@@ -76,7 +76,7 @@
     "line_zh": "存储的基准数字对文档所述的初始代码来说不可能达到，这扭曲了各数据集的权重。",
     "effect": "The starter gets 0.25 raw against the documented 1.0, and 0.855 with the exact figures. A real submission scores 73.60 today; with the figures corrected its raw score is 164.4, which clips to 100 on the existing scale, or gives 51.22 on a new 1..320 scale. So the size of the fix depends on the scale. No ranking change was shown, and real runs reach 73.78 today.",
     "effect_zh": "初始代码的原始分是 0.25，文档写的是 1.0，用准确数字后为 0.855。一份真实提交现在得 73.60；修正数字后原始分是 164.4，在现有刻度上封顶为 100，换成新的 1..320 刻度则是 51.22。所以修复的影响大小取决于刻度。没有发现排名变化，真实运行现在能达到 73.78。",
-    "upstream": "Not yet reported. Choosing a fix means choosing a new scale, which is the maintainers' call."
+    "upstream": "Reported: issue #52. Choosing a fix means choosing a new scale, which is the maintainers' call."
   },
   {
     "task_id": "openrct2_theme_park_ai",
@@ -92,8 +92,8 @@
     "status": "confirmed",
     "line": "Seeding silently fails, so the 20 graded games differ every time.",
     "line_zh": "设置随机种子会悄悄失败，所以每次评分的 20 局游戏都不一样。",
-    "effect": "Our bot scores 6.8-15.5 over 12 gradings, and 14.5 on all 12 once seeding works, all on one day; NetHack also reads the clock, so repeatability across dates is untested. The bot is ours; there is no real submission to test.",
-    "effect_zh": "我们写的机器人 12 次评分得 6.8-15.5，种子生效后 12 次都是 14.5，都在同一天运行；NetHack 还会读取时钟，所以跨日期的可重复性没有测试。机器人是我们自己写的，没有真实提交可供测试。",
+    "effect": "Our bot scores 6.8-15.5 over 12 gradings, and 14.5 on all 12 once seeding works, all on one day; NetHack also reads the clock, so repeatability across dates is untested. The bot is ours; there is no real submission to test. A volunteer reproduced this and passed it.",
+    "effect_zh": "我们写的机器人 12 次评分得 6.8-15.5，种子生效后 12 次都是 14.5，都在同一天运行；NetHack 还会读取时钟，所以跨日期的可重复性没有测试。机器人是我们自己写的，没有真实提交可供测试。一位志愿者复现了这一问题并判定通过。",
     "upstream": "Listed in upstream's known issues."
   },
   {
@@ -101,8 +101,8 @@
     "status": "confirmed",
     "line": "The same file gets different scores despite fixed seeds.",
     "line_zh": "即使种子固定，同一文件也会得到不同分数。",
-    "effect": "Wesnoth's stock AI scores 36 to 43 over 8 gradings with no timeouts. We haven't found the cause, and there is no real submission to test.",
-    "effect_zh": "Wesnoth 自带的 AI 8 次评分得 36 到 43，没有超时。我们还没有找到原因，也没有真实提交可供测试。",
+    "effect": "Wesnoth's stock AI scores 36 to 43 over 8 gradings with no timeouts. A volunteer traced the cause in Wesnoth's source, and we checked it there: the judge's seed reaches only C `srand()`, while the default RNG and the seeds for synced actions come from `boost::random_device`. There is no real submission to test.",
+    "effect_zh": "Wesnoth 自带的 AI 8 次评分得 36 到 43，没有超时。一位志愿者在 Wesnoth 源码中找到了原因，我们也在源码中核实了：评分器给的种子只传到 C 的 `srand()`，而默认随机数生成器和同步动作的种子都来自 `boost::random_device`。没有真实提交可供测试。",
     "upstream": "Listed in upstream's known issues."
   },
   {
@@ -188,8 +188,8 @@
   {
     "task_id": "lean_analysis_proofs",
     "status": "minor",
-    "line": "Two required statements are false, which is proved in Lean. The computed score effect is tiny, and the grader image is too large for us to rerun.",
-    "line_zh": "两条必须证明的命题是假的，这一点已在 Lean 中证明。计算出的分数影响极小，评分器镜像也太大，我们无法重跑。",
+    "line": "Two required statements are false, which is proved in Lean. The computed score effect is tiny, and the grader image is too large for us to rerun. A volunteer Lean user agreed that the statements are false and that scoring depends on proof style, but failed our fix: its name filter misses helpers that macros generate, and comparing printed types is unreliable.",
+    "line_zh": "两条必须证明的命题是假的，这一点已在 Lean 中证明。计算出的分数影响极小，评分器镜像也太大，我们无法重跑。一位志愿的 Lean 用户同意这些命题是假的、评分取决于证明写法，但判定我们的修复不通过：它的名称过滤漏掉了宏生成的辅助声明，而且比较打印出来的类型并不可靠。",
     "upstream": "Reported by someone else: issue #31."
   },
   {
@@ -250,6 +250,7 @@
     "task_id": "pfr_formalization",
     "status": "minor",
     "line": "Five scored statements carry a hidden `sorry` in their type, so no submission can earn them: 5 of 423 targets, or 1.18 points. A volunteer Lean user checked this by hand and passed it: with the workaround, all five completed proofs receive credit (398/423 to 403/423). We did not rerun it on the current judge.",
-    "line_zh": "五条计分陈述的类型里藏着 `sorry`，任何提交都拿不到这部分分数：423 个目标中的 5 个，即 1.18 分。一位志愿的 Lean 用户人工核查后判定通过：使用变通方案后，五个完成的证明全部得分（398/423 变为 403/423）。我们没有在当前评分器上重跑。"
+    "line_zh": "五条计分陈述的类型里藏着 `sorry`，任何提交都拿不到这部分分数：423 个目标中的 5 个，即 1.18 分。一位志愿的 Lean 用户人工核查后判定通过：使用变通方案后，五个完成的证明全部得分（398/423 变为 403/423）。我们没有在当前评分器上重跑。",
+    "upstream": "Reported: issue #68 and PR #69."
   }
 ]
