@@ -33,6 +33,7 @@ UPSTREAM_ZH = {
     'Draft PR #37 and issue #46, closed: no real submission found that uses integer keys.': '草稿 PR #37 和 issue #46 已关闭：没有找到使用整数键的真实提交。',
     'Draft PR #41 and issue #44, closed: no solver shown scored wrongly at the official 4 CPUs.': '草稿 PR #41 和 issue #44 已关闭：没有证明有解法在官方的 4 个 CPU 上被评错。',
     'Reported by someone else: issue #31.': '已由他人报告：issue #31。',
+    'Reported: issue #68 and PR #69.': '已报告：issue #68 和 PR #69。',
     "Fixed upstream: issue #48 and PR #53, merged 16 Dec 2026.": "上游已修复：issue #48 和 PR #53，2026 年 12 月 16 日合并。",
     "Fixed upstream: issue #42 and PR #43, merged 16 Dec 2026. Reporting the crash as invalid is draft PR #45.": "上游已修复：issue #42 和 PR #43，2026 年 12 月 16 日合并。把崩溃报告为无效结果的是草稿 PR #45。",
     "Fixed upstream: issue #49 and PR #54, merged 16 Dec 2026.": "上游已修复：issue #49 和 PR #54，2026 年 12 月 16 日合并。",
