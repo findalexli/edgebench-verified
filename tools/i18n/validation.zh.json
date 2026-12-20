@@ -56,8 +56,8 @@
   "text": "隐藏评分的成对运行（3 次结果相同）已验证：公开形式的 CWE-78 答案获得分数，隐藏形式和来源错误的答案不变；修复包在一台干净的机器上从零重建（materialize-check-g1，并在最终提交时于 materialize-check-final 再次重建）。+26.473 的最大值由评分器公式精确计算得出，没有实际运行。"
  },
  "lean_analysis_proofs": {
-  "en": "Component controls validated; actual eval_cmd dependency path and final grader/work images unverified: the rebuild needs about 45 GB of disk, more than the 21 GB workers used (materialize-check-lean).",
-  "text": "组件对照已验证；实际 eval_cmd 的依赖路径以及最终的评分器镜像和工作镜像未经验证：重建约需 45 GB 磁盘空间，超过所用工作机的 21 GB（materialize-check-lean）。"
+  "en": "Not accepted. An independent Lean reviewer failed the grader filter in November 2026: it misses generated declarations (for example `_private` names and datatype helpers such as `recOn`), and comparing printed types is unreliable. The two statement corrections stand. A revised grader is in progress.",
+  "text": "未被接受。一位独立的 Lean 审核者在 2026 年 11 月判定评分器过滤不通过：它漏掉了自动生成的声明（例如 `_private` 名称和 `recOn` 等数据类型辅助声明），而且比较打印出来的类型并不可靠。两处命题修正仍然成立。修订后的评分器正在进行中。"
  },
  "molecular_self_assembly": {
   "en": "CPU-share controls validated: three identical paired native runs at 4 CPUs plus 8-CPU controls (each ledger exit=0); package rebuilt from scratch on a clean machine (materialize-check-g2). The effect on strong solutions is derived, not measured; not tested in a Kubernetes pod or with multi-threaded solvers.",

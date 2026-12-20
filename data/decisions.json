@@ -266,7 +266,7 @@
   "status": "final (v1.0)",
   "repair": "accepted for historical controls only: the 2 false statements are corrected and their corrected forms proved in the task image (axioms propext, Classical.choice, Quot.sound); 560 compiler-generated and 3 placeholder targets are dropped, leaving 2338 targets; correct term-, tactic- and omega-style proofs now credit the identical 15 parent declarations (v1: 25–26 of 2901, depending on style); v2 scores are not comparable with v1. Limits: the work image was not rebuilt; paired runs used the judge's prebuilt Mathlib",
   "package": "repairs/lean_analysis_proofs-v2/",
-  "validation_status": "Component controls validated; actual eval_cmd dependency path and final grader/work images unverified: the rebuild needs about 45 GB of disk, more than the 21 GB workers used (materialize-check-lean).",
+  "validation_status": "Not accepted. An independent Lean reviewer failed the grader filter in November 2026: it misses generated declarations (for example `_private` names and datatype helpers such as `recOn`), and comparing printed types is unreliable. The two statement corrections stand. A revised grader is in progress.",
   "problem_category": "grader_logic",
   "secondary_problem_categories": []
  },
